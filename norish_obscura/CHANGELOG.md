@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7-norish.1
+
+- Track `norishapp/obscura:0.2.7-norish.1` as pinned by Norish v0.27.0-beta.
+
+
 ## 0.2.5-norish.1
 
 - Track `norishapp/obscura:0.2.5-norish.1` as pinned by Norish v0.26.0-beta.
