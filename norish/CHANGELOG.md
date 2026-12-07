@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.28.0-beta
+
+- Update Norish to [v0.28.0-beta](https://github.com/norish-recipes/norish/releases/tag/v0.28.0-beta).
+- Start the server the way upstream 0.27+ does: `node --import
+  /app/compiled-workspace-hooks.mjs /app/apps/web/server/index.js`. Norish 0.27
+  ships the custom server compiled to `index.js` instead of `index.ts`, so the
+  add-on crashed in a loop with `Cannot find module
+  '/app/dist-server/index.mjs'` after updating. The hooks are required, the
+  compiled workspace's imports carry no file extensions.
+
 ## 0.27.0-beta
 
 - Update Norish to [v0.27.0-beta](https://github.com/norish-recipes/norish/releases/tag/v0.27.0-beta).

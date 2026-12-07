@@ -24,10 +24,16 @@ fi
 
 bashio::log.info "Starting Norish ${NORISH_UPSTREAM_VERSION:-} on port ${PORT}"
 cd /app
-# Norish >= 0.26 ships the custom server as TypeScript and starts it through
-# tsx (see the upstream Dockerfile CMD). Older images bundled the compiled
-# server as /app/dist-server/index.mjs; keep that as the fallback so the
-# add-on runs on both layouts.
+# Norish >= 0.27 ships the custom server compiled to /app/apps/web/server/index.js
+# and starts it with the workspace import hooks (see the upstream Dockerfile
+# CMD); without the hooks the compiled workspace's extensionless imports do not
+# resolve. 0.26 shipped the same server as TypeScript and started it through
+# tsx. Older images bundled it as /app/dist-server/index.mjs. All three layouts
+# stay supported so the add-on can be pinned to any of these releases.
+if [[ -f /app/apps/web/server/index.js ]]; then
+    exec su-exec node:node node --max-semi-space-size=4 --optimize-for-size \
+        --import /app/compiled-workspace-hooks.mjs /app/apps/web/server/index.js
+fi
 if [[ -f /app/apps/web/server/index.ts ]]; then
     exec su-exec node:node node --import tsx /app/apps/web/server/index.ts
 fi
